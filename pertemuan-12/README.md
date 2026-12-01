@@ -21,3 +21,11 @@
 - Hasil pemeriksaan:
 - Halaman P12 dibuka di browser tanpa galat PHP.
 - Pengujian setiap aturan validasi: belum dilakukan.
+- PHP mengambil minat sebagai larik, hanya menerima pilihan HTML atau CSS,
+  memastikan minimal satu pilihan, lalu menggabungkan pilihan dengan implode().
+  - Masukan tidak valid ditolak oleh validasi PHP.
+- Pesan kesalahan tampil sesuai aturan yang dilanggar.
+- Nilai formulir tetap terisi kembali setelah validasi gagal.
+- Masukan valid berhasil disimpan ke tabel `tbl_kontak_2611500061`.
+- Record baru terlihat di phpMyAdmin.
+- Atribut formulir `data-validation` sudah dikembalikan ke `contact`.
