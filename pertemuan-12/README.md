@@ -51,3 +51,9 @@
 - mysqli_stmt_close($stmt) berada setelah pemeriksaan hasil
 mysqli_stmt_execute() dan masih di dalam blok if ($stmt).
 - Hasil pemeriksaan: urutan penutupan statement sudah benar.
+- Lima record terlihat pada tabel tbl_kontak_2611500061.
+- Record nomor 4 dan 5 berisi data pengujian yang sama karena formulir
+  valid dikirim dua kali.
+- Nilai pada record sesuai dengan data yang dikirim melalui formulir.
+- Kode penanganan jika mysqli_stmt_execute() gagal sudah diperiksa.
+- Kegagalan INSERT tidak dipaksakan dengan mengubah tabel atau database.
