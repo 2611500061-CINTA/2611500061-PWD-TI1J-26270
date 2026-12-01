@@ -44,3 +44,7 @@
   Semester menggunakan tipe integer (i), sedangkan tujuh nilai
   lainnya menggunakan tipe string (s).
 - Hasil pemeriksaan: jumlah, urutan, dan tipe parameter sudah diperiksa.
+- Hasil mysqli_stmt_execute() diperiksa dengan percabangan if.
+  Kondisi berhasil menyimpan pesan keberhasilan ke session.
+  Kondisi gagal menyimpan pesan kesalahan dan old input.
+- Hasil pemeriksaan: penanganan kondisi berhasil dan gagal sudah diperiksa
