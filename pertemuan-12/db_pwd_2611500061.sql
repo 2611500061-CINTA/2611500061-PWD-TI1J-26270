@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Nov 24, 2026 at 03:41 PM
+-- Generation Time: Dec 01, 2026 at 05:42 AM
 -- Server version: 8.4.3
 -- PHP Version: 8.3.33
 
@@ -44,7 +44,8 @@ CREATE TABLE `tbl_kontak_2611500061` (
 --
 
 INSERT INTO `tbl_kontak_2611500061` (`id`, `nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, `pesan`) VALUES
-(1, 'Cinta bunda feliani', '2611500061@mahasiswa.atmaluhur.ac.id', 2, '2026-11-19', 'pertanyaan', 'HTML, CSS', 'TI', 'Saya ingin belajar pemrograman web.');
+(1, 'Cinta bunda feliani', '2611500061@mahasiswa.atmaluhur.ac.id', 2, '2026-11-19', 'pertanyaan', 'HTML, CSS', 'TI', 'Saya ingin belajar pemrograman web.'),
+(6, 'cinta bunda feliani', '2611500061@mahasiswa.atmaluhur.ac.id', 1, '2026-12-01', 'saran', 'HTML, CSS', 'TI', 'menguji');
 
 --
 -- Indexes for dumped tables
@@ -64,7 +65,7 @@ ALTER TABLE `tbl_kontak_2611500061`
 -- AUTO_INCREMENT for table `tbl_kontak_2611500061`
 --
 ALTER TABLE `tbl_kontak_2611500061`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

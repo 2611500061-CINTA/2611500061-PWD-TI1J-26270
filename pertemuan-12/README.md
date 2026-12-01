@@ -62,3 +62,9 @@ mysqli_stmt_execute() dan masih di dalam blok if ($stmt).
 - Formulir tidak valid menampilkan pesan kesalahan.
 - Nilai yang sudah diisi tetap tampil kembali setelah validasi gagal.
 - Atribut data-validation sudah dikembalikan menjadi contact.
+- - Database: [nama dari koneksi.php]
+- Tabel: tbl_kontak_2611500061
+- Jumlah record saat ekspor: 5
+- Berkas ekspor terbaru: db_pwd_2611500061.sql
+- Ekspor mencakup struktur tabel dan data.
+- Kode, README.md, dan berkas SQL sudah diperiksa
