@@ -36,15 +36,30 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 }
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    // Kode D.3 mengambil data, termasuk $pesan.
 
-    // Tempel semua kode validasi D.4 di sini.
+
     if (strlen($nama) < 3 || strlen($nama) > 50) {
         $errors[] = "Nama harus diisi 3 sampai 50 karakter.";
+    } // Mengambil data checkbox.
+    $minatInput = $_POST["minat"] ?? [];
+    $minatValid = [];
+
+    if (is_array($minatInput)) {
+        foreach ($minatInput as $pilihan) {
+            if (is_string($pilihan) && in_array($pilihan, ["HTML", "CSS"], true)) {
+                $minatValid[] = $pilihan;
+            }
+        }
     }
 
-    // Validasi lainnya berlanjut di sini.
-} // Ini kurung penutup blok POST; biarkan tetap ada.
+    // Validasi topik yang diminati.
+    if (count($minatValid) === 0) {
+        $errors[] = "Pilih minimal satu topik yang diminati.";
+    }
+
+    // Menggabungkan pilihan minat menjadi satu teks.
+    $minat = implode(", ", $minatValid);
+}
 
 // Mengambil data formulir dari session.
 $formData = $_SESSION['formData'] ?? [];
