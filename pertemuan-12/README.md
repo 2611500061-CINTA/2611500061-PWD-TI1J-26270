@@ -29,3 +29,8 @@
 - Masukan valid berhasil disimpan ke tabel `tbl_kontak_2611500061`.
 - Record baru terlihat di phpMyAdmin.
 - Atribut formulir `data-validation` sudah dikembalikan ke `contact`.
+- Kueri INSERT menambahkan delapan nilai formulir ke tabel
+  tbl_kontak_2611500061. Kueri menggunakan delapan placeholder (?).
+  Kolom id tidak dicantumkan karena menggunakan AUTO_INCREMENT.
+- Hasil pemeriksaan:
+  Nama tabel, delapan kolom, dan delapan placeholder sudah diperiksa.
