@@ -18,3 +18,6 @@
 - Tidak muncul galat PHP.
 - Kode pengambilan dan normalisasi sudah ditambahkan ke index.php.
 - Pengujian spasi akan diperiksa pada tahap pengujian berikutnya.
+- Hasil pemeriksaan:
+- Halaman P12 dibuka di browser tanpa galat PHP.
+- Pengujian setiap aturan validasi: belum dilakukan.

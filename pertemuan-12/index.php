@@ -35,6 +35,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         : "";
 }
 
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    // Kode D.3 mengambil data, termasuk $pesan.
+
+    // Tempel semua kode validasi D.4 di sini.
+    if (strlen($nama) < 3 || strlen($nama) > 50) {
+        $errors[] = "Nama harus diisi 3 sampai 50 karakter.";
+    }
+
+    // Validasi lainnya berlanjut di sini.
+} // Ini kurung penutup blok POST; biarkan tetap ada.
+
 // Mengambil data formulir dari session.
 $formData = $_SESSION['formData'] ?? [];
 
