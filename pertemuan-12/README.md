@@ -6,3 +6,5 @@
 - Contoh kueri yang berisiko adalah menggabungkan nilai masukan langsung
   ke dalam teks SQL, seperti contoh $sql pada modul. Jika masukan berisi
   karakter khusus SQL, susunan kueri dapat terpengaruh.
+- Nilai masukan diikat ke parameter secara terpisah dari struktur
+  perintah SQL sebelum kueri dijalankan.
