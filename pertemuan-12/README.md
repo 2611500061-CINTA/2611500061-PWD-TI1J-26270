@@ -10,3 +10,5 @@
   perintah SQL sebelum kueri dijalankan.
 - Jumlah, urutan, dan tipe parameter harus sesuai dengan kolom dan
   placeholder pada kueri.
+- menambahkan require_once("fungsi.php"); dan memeriksa apakah masih berfungsi
+  require_once("koneksi.php");

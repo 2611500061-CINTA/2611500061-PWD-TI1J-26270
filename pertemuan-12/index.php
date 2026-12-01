@@ -1,7 +1,7 @@
 <?php
 session_start();
-require_once __DIR__ . '/fungsi.php';
-require_once __DIR__ . '/koneksi.php';
+require_once("fungsi.php");
+require_once("koneksi.php");
 
 // Mengambil data formulir dari session.
 $formData = $_SESSION['formData'] ?? [];
