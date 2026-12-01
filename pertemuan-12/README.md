@@ -12,3 +12,9 @@
   placeholder pada kueri.
 - menambahkan require_once("fungsi.php"); dan memeriksa apakah masih berfungsi
   require_once("koneksi.php");
+- Hasil pengujian:
+- Halaman dibuka: Request Method GET.
+- Formulir dikirim: Request Method POST.
+- Tidak muncul galat PHP.
+- Kode pengambilan dan normalisasi sudah ditambahkan ke index.php.
+- Pengujian spasi akan diperiksa pada tahap pengujian berikutnya.

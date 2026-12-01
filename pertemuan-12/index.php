@@ -2,6 +2,38 @@
 session_start();
 require_once("fungsi.php");
 require_once("koneksi.php");
+$errors = [];
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    // Tempel tujuh bagian pengambilan data D.3 di sini.
+    $nama = is_string($_POST["nama"] ?? null)
+        ? trim($_POST["nama"])
+        : "";
+
+    $email = is_string($_POST["email"] ?? null)
+        ? trim($_POST["email"])
+        : "";
+
+    $semesterForm = is_string($_POST["semester"] ?? null)
+        ? trim($_POST["semester"])
+        : "";
+
+    $tanggal = is_string($_POST["tanggal"] ?? null)
+        ? trim($_POST["tanggal"])
+        : "";
+
+    $jenisPesan = is_string($_POST["jenis_pesan"] ?? null)
+        ? trim($_POST["jenis_pesan"])
+        : "";
+
+    $prodi = is_string($_POST["prodi"] ?? null)
+        ? trim($_POST["prodi"])
+        : "";
+
+    $pesan = is_string($_POST["pesan"] ?? null)
+        ? trim($_POST["pesan"])
+        : "";
+}
 
 // Mengambil data formulir dari session.
 $formData = $_SESSION['formData'] ?? [];
