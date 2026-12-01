@@ -39,3 +39,8 @@
   Jika persiapan gagal, pesan kesalahan dan nilai formulir disimpan
   ke session.
 - Hasil pemeriksaan: kode dan penanganan kegagalan sudah diperiksa.
+- Parameter diikat menggunakan mysqli_stmt_bind_param().
+  Terdapat delapan variabel sesuai delapan placeholder.
+  Semester menggunakan tipe integer (i), sedangkan tujuh nilai
+  lainnya menggunakan tipe string (s).
+- Hasil pemeriksaan: jumlah, urutan, dan tipe parameter sudah diperiksa.
