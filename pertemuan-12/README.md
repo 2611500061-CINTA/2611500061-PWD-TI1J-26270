@@ -8,3 +8,5 @@
   karakter khusus SQL, susunan kueri dapat terpengaruh.
 - Nilai masukan diikat ke parameter secara terpisah dari struktur
   perintah SQL sebelum kueri dijalankan.
+- Jumlah, urutan, dan tipe parameter harus sesuai dengan kolom dan
+  placeholder pada kueri.
