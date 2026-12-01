@@ -57,3 +57,8 @@ mysqli_stmt_execute() dan masih di dalam blok if ($stmt).
 - Nilai pada record sesuai dengan data yang dikirim melalui formulir.
 - Kode penanganan jika mysqli_stmt_execute() gagal sudah diperiksa.
 - Kegagalan INSERT tidak dipaksakan dengan mengubah tabel atau database.
+- Formulir valid menampilkan pesan berhasil dan data tersimpan.
+- Muat ulang halaman tidak mengirim ulang POST atau menambah record.
+- Formulir tidak valid menampilkan pesan kesalahan.
+- Nilai yang sudah diisi tetap tampil kembali setelah validasi gagal.
+- Atribut data-validation sudah dikembalikan menjadi contact.
