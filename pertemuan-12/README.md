@@ -48,3 +48,6 @@
   Kondisi berhasil menyimpan pesan keberhasilan ke session.
   Kondisi gagal menyimpan pesan kesalahan dan old input.
 - Hasil pemeriksaan: penanganan kondisi berhasil dan gagal sudah diperiksa
+- mysqli_stmt_close($stmt) berada setelah pemeriksaan hasil
+mysqli_stmt_execute() dan masih di dalam blok if ($stmt).
+- Hasil pemeriksaan: urutan penutupan statement sudah benar.
