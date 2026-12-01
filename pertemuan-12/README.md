@@ -1,1 +1,8 @@
 # pertemuan-12
+
+- menyalin artefak p11 untuk dijadikan baseline p12
+- memeriksa kembali tampilan localhost dan kelengkapan berkas
+- memeriksa basis data dan kesiapan tabel kontak p12
+- Contoh kueri yang berisiko adalah menggabungkan nilai masukan langsung
+  ke dalam teks SQL, seperti contoh $sql pada modul. Jika masukan berisi
+  karakter khusus SQL, susunan kueri dapat terpengaruh.
