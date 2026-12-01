@@ -14,8 +14,6 @@ if (navToggle && navMenu) {
 }
 
 // Validasi formulir Kontak.
-// Selector menggunakan atribut/class, bukan ID formulir tertentu,
-// sehingga formulir lain dapat ditambahkan dengan ID yang berbeda.
 const contactForms = document.querySelectorAll(
   'form[data-validation="contact"]',
 );
@@ -26,7 +24,7 @@ contactForms.forEach((contactForm) => {
   const ambilInput = (nama) => contactForm.elements.namedItem(nama);
 
   contactForm.addEventListener("submit", (event) => {
-    // Mencegah formulir dikirim sebelum seluruh validasi selesai.
+    // Mencegah pengiriman otomatis sebelum seluruh validasi selesai.
     event.preventDefault();
 
     const namaInput = ambilInput("nama");
@@ -69,7 +67,6 @@ contactForms.forEach((contactForm) => {
     }
 
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
     if (!emailPattern.test(email)) {
       tampilkanKesalahan("Masukkan alamat email yang valid.");
       return;

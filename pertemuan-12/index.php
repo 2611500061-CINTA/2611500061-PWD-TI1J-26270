@@ -1,9 +1,9 @@
 <?php
-session_start();
+session_start(); # P12
 require_once("fungsi.php");
-require_once("koneksi.php");
+require_once("koneksi.php"); # P11
 
-// P11: Mengambil data kontak untuk ditampilkan.
+// P11
 $sql = "SELECT * FROM tbl_kontak_2611500061";
 $hasil = mysqli_query($koneksi, $sql);
 
@@ -11,16 +11,17 @@ if (!$hasil) {
     die("Kueri SELECT gagal dijalankan.");
 }
 
+// P11
 $dataKontak = [];
 while ($baris = mysqli_fetch_assoc($hasil)) {
     $dataKontak[] = $baris;
 }
 
-// P12: Memproses formulir yang dikirim menggunakan POST.
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $errors = [];
+// P12: Mengambil dan memvalidasi data formulir.
+$errors = [];
 
-    // Mengambil dan menormalisasi data teks.
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    // Mengambil data teks dari formulir.
     $nama = is_string($_POST["nama"] ?? null)
         ? trim($_POST["nama"])
         : "";
@@ -49,7 +50,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         ? trim($_POST["pesan"])
         : "";
 
-    // Mengambil dan memeriksa pilihan checkbox.
+    // Mengambil data checkbox.
     $minatInput = $_POST["minat"] ?? [];
     $minatValid = [];
 
@@ -115,7 +116,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
     }
 
-    // Menyimpan nilai formulir untuk dipulihkan jika proses gagal.
+    // Menyimpan input untuk ditampilkan kembali jika validasi gagal.
     $oldInput = [
         "nama" => $nama,
         "email" => $email,
@@ -128,14 +129,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     ];
 
     if (count($errors) > 0) {
+        // Menyimpan pesan kesalahan dan input lama ke session.
         $_SESSION["form_errors"] = $errors;
         $_SESSION["old_input"] = $oldInput;
         unset($_SESSION["status_validasi"]);
     } else {
-        // Menggabungkan pilihan checkbox menjadi satu teks.
+        // Menggabungkan pilihan minat menjadi satu teks.
         $minat = implode(", ", $minatValid);
 
-        // Menyiapkan kueri INSERT dengan placeholder.
+        // Menyiapkan kueri INSERT.
         $sqlInsert = "INSERT INTO tbl_kontak_2611500061
                   (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
                   VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
@@ -143,7 +145,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $stmt = mysqli_prepare($koneksi, $sqlInsert);
 
         if ($stmt) {
-            // Mengikat nilai sesuai urutan kolom dan placeholder.
+            // Mengikat nilai ke parameter kueri.
             mysqli_stmt_bind_param(
                 $stmt,
                 "ssisssss",
@@ -159,13 +161,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             // Menjalankan kueri INSERT.
             if (mysqli_stmt_execute($stmt)) {
-                $_SESSION["status_validasi"] = "Data berhasil disimpan ke database.";
+                $_SESSION["status_validasi"] =
+                    "Data berhasil disimpan ke database.";
+
                 unset($_SESSION["form_errors"]);
                 unset($_SESSION["old_input"]);
             } else {
                 $_SESSION["form_errors"] = [
                     "Data gagal disimpan ke database."
                 ];
+
                 $_SESSION["old_input"] = $oldInput;
                 unset($_SESSION["status_validasi"]);
             }
@@ -175,41 +180,28 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $_SESSION["form_errors"] = [
                 "Kueri penyimpanan data gagal disiapkan."
             ];
+
             $_SESSION["old_input"] = $oldInput;
             unset($_SESSION["status_validasi"]);
         }
     }
 
-    // PRG: mengarahkan POST kembali ke halaman GET.
+    // Mengarahkan kembali browser ke halaman GET.
     header("Location: index.php#contact");
     exit;
 }
 
-// Mengambil pesan dan nilai sementara setelah redirect.
+// P12: Mengambil pesan sementara dari session setelah redirect.
 $errors = $_SESSION["form_errors"] ?? [];
 $statusValidasi = $_SESSION["status_validasi"] ?? "";
 $oldInput = $_SESSION["old_input"] ?? [];
 
-// Menghapus data sementara setelah diambil agar hanya tampil sekali.
+// Menghapus data sementara agar hanya ditampilkan satu kali.
 unset($_SESSION["form_errors"]);
 unset($_SESSION["status_validasi"]);
 unset($_SESSION["old_input"]);
 
-// Menyiapkan nilai yang digunakan kembali oleh formulir.
-$nama = $oldInput["nama"] ?? "";
-$email = $oldInput["email"] ?? "";
-$semesterForm = $oldInput["semester"] ?? "";
-$tanggal = $oldInput["tanggal"] ?? "";
-$jenisPesan = $oldInput["jenis_pesan"] ?? "";
-$prodi = $oldInput["prodi"] ?? "";
-$pesan = $oldInput["pesan"] ?? "";
-$minat = $oldInput["minat"] ?? [];
-
-if (!is_array($minat)) {
-    $minat = [];
-}
-
-// Data profil mahasiswa.
+// P6
 $nim = "2611500061";
 $namaMahasiswa = "Cinta bunda feliani";
 $programStudi = "TI";
@@ -223,17 +215,23 @@ const NAMA_MATA_KULIAH = "Pemrograman Web Dasar";
 const PROFIL_GITHUB = "satpamal";
 
 $batasSemester = 8;
-$sisaSemester = hitungSisaSemester($semester, $batasSemester);
+$sisaSemester = $batasSemester - $semester;
 $semesterValid = $semester >= 1 && $semester <= $batasSemester;
 $statusSemester = ($semesterValid && $statusAktif)
     ? "Sesuai rentang"
     : "Perlu diperiksa";
 
-$keteranganSemester = tentukanKategoriSemester($semester);
+if ($semester < 3) {
+    $keteranganSemester = "Semester awal";
+} elseif ($semester <= 6) {
+    $keteranganSemester = "Semester menengah";
+} else {
+    $keteranganSemester = "Semester akhir";
+}
 
-$namaProdi = ($programStudi === "SI")
+$namaProdi = ($programStudi == "SI")
     ? "Sistem Informasi"
-    : (($programStudi === "TI") ? "Teknik Informatika" : "Lainnya");
+    : (($programStudi == "TI") ? "Teknik Informatika" : "Lainnya");
 
 switch ($programStudi) {
     case "SI":
@@ -248,22 +246,18 @@ switch ($programStudi) {
         $fokusProgramStudi = "Belum ditentukan";
 }
 
-$teksStatus = $statusAktif ? "Aktif" : "Tidak aktif";
-
-$dataProfil = [
-    "Nama" => $namaMahasiswa,
-    "NIM" => $nim,
-    "Jurusan" => $namaProdi
-];
+// P9
+$teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 ?>
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="id">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Profil Mahasiswa</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
@@ -278,11 +272,11 @@ $dataProfil = [
                 aria-label="Buka navigasi"
                 aria-controls="navMenu"
                 aria-expanded="false">
-                ☰
+                &#9776;
             </button>
         </div>
 
-        <nav aria-label="Navigasi utama">
+        <nav>
             <ul id="navMenu">
                 <li><a href="#home">Beranda</a></li>
                 <li><a href="#about">Tentang</a></li>
@@ -295,13 +289,12 @@ $dataProfil = [
         <section id="home">
             <h2>Selamat Datang</h2>
             <p>
-                Halo, saya <strong><?= bersihkan($namaMahasiswa) ?></strong>.
-                Saya sedang mempelajari mata kuliah
-                <strong><?= bersihkan(NAMA_MATA_KULIAH) ?></strong>
-                pada tahun akademik <?= bersihkan($tahunAkademik) ?>.
+                Halo, saya <?= tebal($namaMahasiswa); ?>. Saya sedang mempelajari
+                mata kuliah <strong><?= bersihkan(NAMA_MATA_KULIAH); ?></strong>
+                pada tahun akademik <?= bersihkan($tahunAkademik); ?>.
             </p>
 
-            <img src="img/foto-profil.jpg" alt="Foto profil Cinta Bunda Feliani">
+            <img src="img/foto-profil.jpg" alt="Foto profil Cinta Bunda Feliani" />
         </section>
 
         <section id="about">
@@ -309,32 +302,22 @@ $dataProfil = [
 
             <article>
                 <h3>Profil Singkat</h3>
-
-                <p>Sisa semester hingga batas: <?= bersihkan($sisaSemester) ?></p>
-                <p>Pemeriksaan rentang semester: <?= bersihkan($statusSemester) ?></p>
-                <p>Semester: <?= bersihkan($semester) ?> (<?= bersihkan($keteranganSemester) ?>)</p>
-                <p>Program Studi: <?= bersihkan($namaProdi) ?> (<?= bersihkan($programStudi) ?>)</p>
-                <p>Status mahasiswa: <?= bersihkan($teksStatus) ?></p>
-                <p>Fokus program studi: <?= bersihkan($fokusProgramStudi) ?></p>
-                <p>IPK: <?= number_format($ipk, 2, ",", ".") ?></p>
+                <p>Program Studi: <?= bersihkan($namaProdi . " (" . $programStudi . ")"); ?></p>
+                <p>Fokus program studi: <?= bersihkan($fokusProgramStudi); ?></p>
+                <p>Status mahasiswa: <?= $statusAktif ? "Aktif" : "Tidak aktif"; ?></p>
+                <p>Semester: <?= bersihkan($semester . " (" . $keteranganSemester . ")"); ?></p>
+                <p>Sisa semester hingga batas: <?= bersihkan($sisaSemester); ?></p>
+                <p>Pemeriksaan rentang semester: <?= bersihkan($statusSemester); ?></p>
+                <p>IPK: <?= number_format($ipk, 2, ',', '.'); ?></p>
                 <p>
                     Catatan tambahan:
-                    <?= $catatanTambahan === null ? "Belum ada" : bersihkan($catatanTambahan) ?>
+                    <?= $catatanTambahan === null ? "Belum ada" : bersihkan($catatanTambahan); ?>
                 </p>
-
-                <h3>Data Profil (Larik Asosiatif dan foreach)</h3>
-                <table class="tabel-profil">
-                    <?php foreach ($dataProfil as $label => $nilai): ?>
-                        <tr>
-                            <th><?= bersihkan($label) ?></th>
-                            <td><?= bersihkan($nilai) ?></td>
-                        </tr>
-                    <?php endforeach; ?>
-                </table>
 
                 <h3>Target Belajar (Perulangan for)</h3>
                 <ol>
                     <?php
+                    // Perulangan for tanpa larik.
                     for ($i = 1; $i <= 5; $i++) {
                         echo "<li>Target belajar ke-" . $i . ": ";
 
@@ -352,7 +335,8 @@ $dataProfil = [
                                 echo "Menggunakan perulangan for dan while.";
                                 break;
                             default:
-                                echo "Belum dipetakan.";
+                                echo "Belum dipetakan";
+                                break;
                         }
 
                         echo "</li>";
@@ -360,7 +344,23 @@ $dataProfil = [
                     ?>
                 </ol>
 
-                <h3>Semester (Perulangan while)</h3>
+                <!-- P9 -->
+                <h3>Teknologi Web yang Dipelajari</h3>
+
+                <p>
+                    Teknologi pertama yang dipelajari:
+                    <?= bersihkan($teknologiWeb[0]); ?>
+                </p>
+
+                <p>Daftar teknologi yang dipelajari:</p>
+
+                <ul>
+                    <?php foreach ($teknologiWeb as $teknologi): ?>
+                        <li><?= bersihkan($teknologi); ?></li>
+                    <?php endforeach; ?>
+                </ul>
+
+                <h3>Semester (Perulangan while):</h3>
                 <ol>
                     <?php
                     $nomorSemester = 1;
@@ -370,44 +370,30 @@ $dataProfil = [
                     }
                     ?>
                 </ol>
-
-                <h3>Contoh Fungsi PHP</h3>
-                <p>Menampilkan HTML: <?= "hai <b>sayang</b> kamu" ?></p>
-                <p>Membersihkan teks: <?= bersihkan("hai <b>sayang</b> kamu") ?></p>
-                <p>
-                    Contoh array:
-                    <?php
-                    $contohArray = ["defi", "cinta", "bunda", "feliani"];
-                    echo bersihkan($contohArray[0]);
-                    ?>
-                </p>
             </article>
         </section>
 
         <section id="contact">
             <h2>Kontak</h2>
 
-            <?php if (count($errors) > 0): ?>
-                <ul class="form-feedback-error" role="alert">
-                    <?php foreach ($errors as $error): ?>
-                        <li><?= bersihkan($error) ?></li>
-                    <?php endforeach; ?>
-                </ul>
-            <?php elseif ($statusValidasi !== ""): ?>
-                <p class="form-feedback-success" role="status">
-                    <?= bersihkan($statusValidasi) ?>
-                </p>
-            <?php endif; ?>
-
             <p>
                 Kunjungi
-                <a
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    href="https://github.com/<?= rawurlencode(PROFIL_GITHUB) ?>">
+                <a target="_blank" href="https://github.com/<?= bersihkan(PROFIL_GITHUB); ?>">
                     profil GitHub saya
                 </a>.
             </p>
+
+            <?php if (count($errors) > 0): ?>
+                <ul class="form-feedback-error">
+                    <?php foreach ($errors as $error): ?>
+                        <li><?= bersihkan($error); ?></li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php elseif ($statusValidasi !== ""): ?>
+                <p class="form-feedback-success">
+                    <?= bersihkan($statusValidasi); ?>
+                </p>
+            <?php endif; ?>
 
             <form
                 id="contactForm"
@@ -417,8 +403,10 @@ $dataProfil = [
                 method="post"
                 novalidate>
 
+                <p class="form-feedback" data-form-feedback aria-live="polite"></p>
+
                 <div class="form-group">
-                    <label for="nama">Nama Lengkap</label>
+                    <label for="nama">Nama Lengkap</label><br />
                     <input
                         class="input-form"
                         type="text"
@@ -427,55 +415,55 @@ $dataProfil = [
                         placeholder="Masukkan nama lengkap"
                         minlength="3"
                         maxlength="50"
-                        value="<?= bersihkan($nama) ?>"
-                        required>
+                        required
+                        value="<?= htmlspecialchars($oldInput["nama"] ?? "", ENT_QUOTES, "UTF-8") ?>" />
                 </div>
 
                 <div class="form-group">
-                    <label for="email">Email</label>
+                    <label for="email">Email</label><br />
                     <input
                         class="input-form"
                         type="email"
                         id="email"
                         name="email"
                         placeholder="nama@email.com"
-                        value="<?= bersihkan($email) ?>"
-                        required>
+                        required
+                        value="<?= htmlspecialchars($oldInput["email"] ?? "", ENT_QUOTES, "UTF-8") ?>" />
                 </div>
 
                 <div class="form-group">
-                    <label for="semester">Semester</label>
+                    <label for="semester">Semester</label><br />
                     <input
                         class="input-form"
                         type="number"
                         id="semester"
                         name="semester"
-                        value="<?= bersihkan($semesterForm) ?>"
                         min="1"
                         max="14"
-                        required>
+                        required
+                        value="<?= htmlspecialchars($oldInput["semester"] ?? "", ENT_QUOTES, "UTF-8") ?>" />
                 </div>
 
                 <div class="form-group">
-                    <label for="tanggal">Tanggal Kunjungan</label>
+                    <label for="tanggal">Tanggal Kunjungan</label><br />
                     <input
                         class="input-form"
                         type="date"
                         id="tanggal"
                         name="tanggal"
-                        value="<?= bersihkan($tanggal) ?>"
-                        required>
+                        required
+                        value="<?= htmlspecialchars($oldInput["tanggal"] ?? "", ENT_QUOTES, "UTF-8") ?>" />
                 </div>
 
-                <fieldset class="form-group">
-                    <legend>Jenis Pesan</legend>
+                <div class="form-group">
+                    <p>Jenis Pesan</p>
                     <input
                         type="radio"
                         id="pertanyaan"
                         name="jenis_pesan"
                         value="pertanyaan"
-                        <?= $jenisPesan === "pertanyaan" ? "checked" : "" ?>
-                        required>
+                        required
+                        <?= ($oldInput["jenis_pesan"] ?? "") === "pertanyaan" ? "checked" : "" ?> />
                     <label for="pertanyaan">Pertanyaan</label>
 
                     <input
@@ -483,18 +471,18 @@ $dataProfil = [
                         id="saran"
                         name="jenis_pesan"
                         value="saran"
-                        <?= $jenisPesan === "saran" ? "checked" : "" ?>>
+                        <?= ($oldInput["jenis_pesan"] ?? "") === "saran" ? "checked" : "" ?> />
                     <label for="saran">Saran</label>
-                </fieldset>
+                </div>
 
-                <fieldset class="form-group">
-                    <legend>Topik yang Diminati</legend>
+                <div class="form-group">
+                    <p>Topik yang Diminati</p>
                     <input
                         type="checkbox"
                         id="minat-html"
                         name="minat[]"
                         value="HTML"
-                        <?= in_array("HTML", $minat, true) ? "checked" : "" ?>>
+                        <?= in_array("HTML", $oldInput["minat"] ?? [], true) ? "checked" : "" ?> />
                     <label for="minat-html">HTML</label>
 
                     <input
@@ -502,31 +490,34 @@ $dataProfil = [
                         id="minat-css"
                         name="minat[]"
                         value="CSS"
-                        <?= in_array("CSS", $minat, true) ? "checked" : "" ?>>
+                        <?= in_array("CSS", $oldInput["minat"] ?? [], true) ? "checked" : "" ?> />
                     <label for="minat-css">CSS</label>
-                </fieldset>
+                </div>
 
                 <div class="form-group">
-                    <label for="prodi">Program Studi</label>
+                    <label for="prodi">Program Studi</label><br />
                     <select class="input-form" id="prodi" name="prodi" required>
                         <option value="">-- Pilih Program Studi --</option>
-                        <option value="SI" <?= $prodi === "SI" ? "selected" : "" ?>>Sistem Informasi</option>
-                        <option value="TI" <?= $prodi === "TI" ? "selected" : "" ?>>Teknik Informatika</option>
+                        <option value="SI" <?= ($oldInput["prodi"] ?? "") === "SI" ? "selected" : "" ?>>
+                            Sistem Informasi
+                        </option>
+                        <option value="TI" <?= ($oldInput["prodi"] ?? "") === "TI" ? "selected" : "" ?>>
+                            Teknik Informatika
+                        </option>
                     </select>
                 </div>
 
                 <div class="form-group">
-                    <label for="pesan">Pesan</label>
+                    <label for="pesan">Pesan</label><br />
                     <textarea
                         class="input-form"
                         id="pesan"
                         name="pesan"
                         maxlength="300"
                         placeholder="Tulis pesan Anda"
-                        required><?= bersihkan($pesan) ?></textarea>
+                        required><?= htmlspecialchars($oldInput["pesan"] ?? "", ENT_QUOTES, "UTF-8") ?></textarea>
                 </div>
 
-                <p id="formFeedback" class="form-feedback" data-form-feedback aria-live="polite"></p>
                 <button type="submit">Kirim</button>
                 <button type="reset">Batal</button>
             </form>
@@ -537,15 +528,15 @@ $dataProfil = [
                 <?php if (count($dataKontak) > 0): ?>
                     <?php foreach ($dataKontak as $data): ?>
                         <section>
-                            <p><strong>ID:</strong> <?= bersihkan($data["id"]) ?></p>
-                            <p><strong>Nama:</strong> <?= bersihkan($data["nama"]) ?></p>
-                            <p><strong>Email:</strong> <?= bersihkan($data["email"]) ?></p>
-                            <p><strong>Semester:</strong> <?= bersihkan($data["semester"]) ?></p>
-                            <p><strong>Tanggal Kunjungan:</strong> <?= bersihkan($data["tanggal"]) ?></p>
-                            <p><strong>Jenis Pesan:</strong> <?= bersihkan($data["jenis_pesan"]) ?></p>
-                            <p><strong>Topik yang Diminati:</strong> <?= bersihkan($data["minat"]) ?></p>
-                            <p><strong>Program Studi:</strong> <?= bersihkan($data["prodi"]) ?></p>
-                            <p><strong>Pesan:</strong> <?= nl2br(bersihkan($data["pesan"])) ?></p>
+                            <p><strong>ID:</strong> <?= bersihkan($data["id"]); ?></p>
+                            <p><strong>Nama:</strong> <?= bersihkan($data["nama"]); ?></p>
+                            <p><strong>Email:</strong> <?= bersihkan($data["email"]); ?></p>
+                            <p><strong>Semester:</strong> <?= bersihkan($data["semester"]); ?></p>
+                            <p><strong>Tanggal Kunjungan:</strong> <?= bersihkan($data["tanggal"]); ?></p>
+                            <p><strong>Jenis Pesan:</strong> <?= bersihkan($data["jenis_pesan"]); ?></p>
+                            <p><strong>Topik yang Diminati:</strong> <?= bersihkan($data["minat"]); ?></p>
+                            <p><strong>Program Studi:</strong> <?= bersihkan($data["prodi"]); ?></p>
+                            <p><strong>Pesan:</strong> <?= nl2br(bersihkan($data["pesan"])); ?></p>
                         </section>
                     <?php endforeach; ?>
                 <?php else: ?>
@@ -556,7 +547,11 @@ $dataProfil = [
     </main>
 
     <footer>
-        <p>&copy; <?= date("Y") ?> <?= bersihkan($namaMahasiswa) ?> [<?= bersihkan($nim) ?>]</p>
+        <p>
+            &copy; <?= date("Y"); ?>
+            <?= bersihkan($namaMahasiswa); ?>
+            [<?= bersihkan($nim); ?>]
+        </p>
     </footer>
 
     <script src="script.js"></script>
