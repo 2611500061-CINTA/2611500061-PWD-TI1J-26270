@@ -34,3 +34,8 @@
   Kolom id tidak dicantumkan karena menggunakan AUTO_INCREMENT.
 - Hasil pemeriksaan:
   Nama tabel, delapan kolom, dan delapan placeholder sudah diperiksa.
+- Statement disiapkan menggunakan mysqli_prepare() dengan koneksi
+  $koneksi dan kueri $sqlInsert. Hasilnya diperiksa menggunakan if ($stmt).
+  Jika persiapan gagal, pesan kesalahan dan nilai formulir disimpan
+  ke session.
+- Hasil pemeriksaan: kode dan penanganan kegagalan sudah diperiksa.
