@@ -129,3 +129,30 @@ Kode `$oldInput` tetap mengambil masukan sebelumnya dari session. Setelah proses
 
 **Status pemeriksaan:** Sesuai  
 **Catatan kendala:** Tidak ada.
+
+## G.3 Penerapan Nilai Awal pada Input dan Textarea
+
+**Elemen formulir yang diperbarui:**
+
+| Elemen   | Sumber nilai             | Pengamanan keluaran |
+| -------- | ------------------------ | ------------------- |
+| Nama     | `$nilaiForm["nama"]`     | `bersihkan()`       |
+| Email    | `$nilaiForm["email"]`    | `bersihkan()`       |
+| Semester | `$nilaiForm["semester"]` | `bersihkan()`       |
+| Tanggal  | `$nilaiForm["tanggal"]`  | `bersihkan()`       |
+| Pesan    | `$nilaiForm["pesan"]`    | `bersihkan()`       |
+
+**Hasil pemeriksaan kode:**
+
+- Input nama: Sesuai
+- Input email: Sesuai
+- Input semester: Sesuai
+- Input tanggal: Sesuai
+- Textarea pesan: Sesuai
+
+**Catatan hasil pemeriksaan:**
+
+Keempat input dan textarea pesan menggunakan `$nilaiForm` sebagai sumber nilai awal. Nilai setiap elemen ditampilkan melalui `bersihkan()` sebelum dimasukkan ke HTML.
+
+**Status pemeriksaan:** Sesuai  
+**Catatan kendala:** Tidak ada.
