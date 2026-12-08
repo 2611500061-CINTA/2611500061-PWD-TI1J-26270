@@ -156,3 +156,34 @@ Keempat input dan textarea pesan menggunakan `$nilaiForm` sebagai sumber nilai a
 
 **Status pemeriksaan:** Sesuai  
 **Catatan kendala:** Tidak ada.
+
+## G.4 Pengujian Prefill Radio, Checkbox, dan Select
+
+**Data pilihan pada record yang diuji:**
+
+- ID record: 9
+- Jenis pesan: Sesuai dengan nilai yang tersimpan pada record ID 9
+- Minat: Sesuai dengan nilai yang tersimpan pada record ID 9
+- Program studi: Sesuai dengan nilai yang tersimpan pada record ID 9
+
+**Hasil pemeriksaan formulir edit:**
+
+| Elemen               | Data pada record                         | Hasil tampilan |
+| -------------------- | ---------------------------------------- | -------------- |
+| Radio jenis pesan    | Nilai pada record ID 9                   | Sesuai         |
+| Checkbox HTML        | Mengikuti pilihan minat pada record ID 9 | Sesuai         |
+| Checkbox CSS         | Mengikuti pilihan minat pada record ID 9 | Sesuai         |
+| Select program studi | Nilai pada record ID 9                   | Sesuai         |
+
+**Pemeriksaan formulir tambah:**
+
+- Radio jenis pesan: Sesuai
+- Checkbox minat: Sesuai
+- Select program studi: Sesuai
+
+**Catatan hasil pengujian:**
+
+Formulir edit menampilkan pilihan radio, checkbox, dan program studi sesuai dengan data record ID 9. Formulir tambah tetap menggunakan old input ketika data sebelumnya perlu ditampilkan kembali.
+
+**Status pengujian:** Berhasil  
+**Catatan kendala:** Tidak ada.
