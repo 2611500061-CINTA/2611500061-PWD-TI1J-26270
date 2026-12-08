@@ -106,3 +106,26 @@ Aplikasi berhasil mengambil record berdasarkan primary key menggunakan MySQLi Pr
 
 **Status pengujian:** Berhasil  
 **Catatan kendala:** Tidak ada
+
+**Variabel yang digunakan:**
+
+| Variabel           | Fungsi                                                     |
+| ------------------ | ---------------------------------------------------------- |
+| `$modeEdit`        | Menentukan apakah URL memuat parameter `id`                |
+| `$recordDitemukan` | Menentukan apakah record berhasil diperoleh melalui SELECT |
+| `$nilaiForm`       | Menentukan sumber nilai awal formulir                      |
+| `$oldInput`        | Mempertahankan masukan sebelumnya pada formulir tambah     |
+
+**Hasil pemeriksaan kode:**
+
+- Kode pengambilan `$oldInput` dari session: Tetap tersedia.
+- Deklarasi `$modeEdit`: Sesuai.
+- Deklarasi `$recordDitemukan`: Sesuai.
+- Penentuan `$nilaiForm`: Sesuai.
+
+**Catatan hasil pemeriksaan:**
+
+Kode `$oldInput` tetap mengambil masukan sebelumnya dari session. Setelah proses pengambilan data session, `$modeEdit` memeriksa parameter `id` pada URL dan `$recordDitemukan` memeriksa apakah `$dataEdit` berisi record. Variabel `$nilaiForm` menggunakan `$dataEdit` jika record ditemukan, dan menggunakan `$oldInput` pada kondisi lainnya.
+
+**Status pemeriksaan:** Sesuai  
+**Catatan kendala:** Tidak ada.
