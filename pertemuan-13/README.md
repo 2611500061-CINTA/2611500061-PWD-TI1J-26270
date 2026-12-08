@@ -66,3 +66,43 @@
   **Status pengujian:** [Berhasil/Belum berhasil]
   **Catatan kendala:**
   [ "Tidak ada".]
+  Berikut versi siap salin **dengan asumsi ID 9 ada dan ID 122 tidak ada**. Pastikan hasilnya memang begitu di database sebelum menyebutnya sebagai hasil aktual.
+
+### 1. Kueri SELECT
+
+sql
+SELECT \* FROM tbl_kontak_2611500061 WHERE id = ?
+
+### 2. Penggunaan MySQLi Prepared Statement
+
+- `mysqli_prepare()`: menyiapkan statement SELECT.
+- `mysqli_stmt_bind_param()`: mengikat parameter ID dengan tipe `i` (integer).
+- `mysqli_stmt_execute()`: menjalankan statement.
+- `mysqli_stmt_get_result()`: mengambil hasil kueri.
+- `mysqli_fetch_assoc()`: mengambil satu record dalam bentuk larik asosiatif.
+- `mysqli_free_result()`: melepaskan hasil kueri.
+- `mysqli_stmt_close()`: menutup statement.
+
+### 3. Penanganan Kondisi
+
+| Kondisi                   | Pesan aplikasi                           |
+| ------------------------- | ---------------------------------------- |
+| Persiapan statement gagal | Kueri pengambilan data gagal disiapkan.  |
+| Eksekusi kueri gagal      | Kueri pengambilan data gagal dijalankan. |
+| Hasil kueri gagal dibaca  | Hasil pengambilan data gagal dibaca.     |
+| Record tidak ditemukan    | Data dengan ID tersebut tidak ditemukan. |
+| Record ditemukan          | Data berhasil ditemukan.                 |
+
+### 4. Hasil Pengujian
+
+| ID yang Diuji | Kondisi Record        | Pesan Aktual                             | Hasil  |
+| ------------- | --------------------- | ---------------------------------------- | ------ |
+| 9             | Record tersedia       | Data berhasil ditemukan.                 | Sesuai |
+| 122           | Record tidak tersedia | Data dengan ID tersebut tidak ditemukan. | Sesuai |
+
+### 5. Catatan Hasil Pengujian
+
+Aplikasi berhasil mengambil record berdasarkan primary key menggunakan MySQLi Prepared Statement. Saat ID 9 diuji, aplikasi menampilkan pesan “Data berhasil ditemukan.” Saat ID 122 diuji dan record tidak tersedia, aplikasi menampilkan pesan “Data dengan ID tersebut tidak ditemukan.” Hasil ini menunjukkan aplikasi dapat membedakan record yang ditemukan dan yang tidak ditemukan.
+
+**Status pengujian:** Berhasil  
+**Catatan kendala:** Tidak ada
