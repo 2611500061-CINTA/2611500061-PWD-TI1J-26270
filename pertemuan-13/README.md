@@ -51,3 +51,18 @@
   **Status pengujian:** [Berhasil]
   **Catatan kendala:**
   ["Tidak ada".]
+  **Hasil pengujian:**
+  | Parameter ID | Kondisi yang Diuji | Hasil Aktual |
+  | ------------ | ------------------------ | ------------------------ |
+  | `9` | Bilangan bulat positif | [Ditolak] |
+  | `abc` | Bukan bilangan bulat | [Ditolak] |
+  | `0` | Di bawah batas minimal 1 | [Ditolak] |
+  **Contoh URL yang diuji:**
+- ID valid: `index.php?id=9#contact`
+- ID tidak valid: `index.php?id=abc#contact`
+- ID tidak valid: `index.php?id=0#contact`
+  **Catatan hasil pengujian:**
+  [ nilai `abc` serta `0` menghasilkan pesan `ID data tidak valid.`.]
+  **Status pengujian:** [Berhasil/Belum berhasil]
+  **Catatan kendala:**
+  [ "Tidak ada".]
