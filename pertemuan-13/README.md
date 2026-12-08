@@ -25,3 +25,29 @@
   **Status pemeriksaan:** [Berhasil]
   **Catatan kendala:**
   ["Tidak ada".]
+- Nama basis data: db_pwd_2611500061
+- Nama tabel: tbl_kontak_2611500061
+- Atribut primary key: id
+- Tipe data id: INT
+- AUTO_INCREMENT: Ya
+- Jumlah record saat pemeriksaan: [3]
+- Record yang tersedia untuk pengujian: [7]
+  Hasil pemeriksaan:
+- Basis data tersedia: Ya
+- Tabel kontak tersedia: Ya
+- Primary key dan AUTO_INCREMENT sesuai: Ya
+- Record kontak tersedia: Ya
+  Catatan: [tidak ada]
+  **Hasil pemeriksaan tautan Edit:**
+  | ID Record | Tautan Edit | Parameter ID pada URL | Hasil |
+  | --- | --- | --- | --- |
+  | 9 | Dipilih | `id=1` | [Sesuai] |
+  | 10 | Dipilih | `id=7` | [Sesuai] |
+  **Contoh URL yang dihasilkan:**
+- Record ID 9: `index.php?id=9#contact`
+- Record ID 10: `index.php?id=10#contact`
+  **Catatan hasil pengujian:**
+  [menampilkan tulisan edit pada setiap id dan record berjalan sesuai yang diperintahkan.]
+  **Status pengujian:** [Berhasil]
+  **Catatan kendala:**
+  ["Tidak ada".]
