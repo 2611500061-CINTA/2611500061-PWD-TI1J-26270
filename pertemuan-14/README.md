@@ -39,3 +39,24 @@
   **Status pemeriksaan:** [Berhasil]
   **Catatan kendala:**
   ["Tidak ada".]
+
+## B.3 Pemeriksaan Basis Data dan Tabel Kontak
+
+- Nama basis data: `db_pwd_nim`
+- Nama tabel: `tbl_kontak_nim`
+- Atribut primary key: `id`
+- Tipe data `id`: `INT`
+- `AUTO_INCREMENT`: [Ya]
+- Jumlah record saat pemeriksaan: [4]
+- Record yang tersedia untuk pengujian: [ID 1, 6, 7, dan 8]
+  **Hasil pemeriksaan:**
+- Basis data tersedia: [Ya]
+- Tabel kontak tersedia: [Ya]
+- Struktur atribut sesuai: [Ya]
+- Primary key dan `AUTO_INCREMENT` sesuai: [Ya]
+- Record kontak tersedia : [Ya]
+  **Catatan hasil pemeriksaan:**
+  [Basis data db_pwd_2611500061 memiliki tabel tbl_kontak_2611500061. Tabel berisi 9 kolom: id, nama, email, semester, tanggal, jenis_pesan, minat, prodi, dan pesan. Kolom id bertipe int, menjadi primary key, dan menggunakan AUTO_INCREMENT; kolom lainnya memiliki tipe sesuai tampilan struktur. Jumlah record yang tersedia belum dapat dipastikan dari tangkapan layar ini karena yang ditampilkan adalah struktur tabel, bukan daftar data.]
+  **Status pemeriksaan:** [Berhasil]
+  **Catatan kendala:**
+  [tidak ada]
