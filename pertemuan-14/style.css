@@ -232,6 +232,26 @@ footer p {
   margin-left: 20px;
 }
 
+/* P14: Formulir edit */
+.form-edit-info {
+  padding: 8px 12px;
+  margin: 0 0 16px;
+  background-color: #e0f2fe;
+  border: 1px solid #7dd3fc;
+  border-radius: 6px;
+}
+
+.tombol-batal {
+  display: inline-block;
+  padding: 2px 8px;
+  margin-left: 4px;
+  color: #111827;
+  background-color: #efefef;
+  border: 1px solid #767676;
+  border-radius: 3px;
+  text-decoration: none;
+}
+
 /* Layout untuk viewport yang lebih lebar */
 @media (min-width: 768px) {
   nav {
